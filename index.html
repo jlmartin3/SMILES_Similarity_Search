@@ -8,17 +8,24 @@
     *, *::before, *::after {
       box-sizing: border-box;
     }
+    html {
+      font-size: clamp(14px, 0.85vw + 4px, 16px);
+    }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 100%;
-      margin: 12px auto;
-      padding: 0 18px;
+      width: 100%;
+      max-width: 1920px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(10px, 1.4vh, 18px) clamp(14px, 1.8vw, 28px);
       color: #0f172a;
       background: #f8fafc;
+      overflow-x: clip;
     }
     h2 {
       margin: 0 0 8px;
-      font-size: 1.25rem;
+      font-size: clamp(1.15rem, 1.3vw, 1.4rem);
+      line-height: 1.2;
     }
     .search-bar {
       display: flex;
@@ -27,8 +34,8 @@
       flex-wrap: wrap;
     }
     input[type="text"] {
-      flex: 1;
-      min-width: 240px;
+      flex: 1 1 260px;
+      min-width: 0;
       padding: 7px 10px;
       font-family: monospace;
       font-size: 0.9rem;
@@ -43,6 +50,7 @@
       border-radius: 6px;
       background: #fff;
       color: #0f172a;
+      max-width: 100%;
     }
     button {
       padding: 7px 14px;
@@ -53,6 +61,7 @@
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     button:hover:not(:disabled) { background: #1d4ed8; }
     button:disabled {
@@ -62,37 +71,37 @@
     #status {
       font-size: 0.82rem;
       color: #475569;
-      margin-bottom: 10px;
+      margin-bottom: clamp(8px, 1.1vh, 12px);
     }
     .main-layout {
       display: grid;
-      grid-template-columns: minmax(380px, 455px) 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(360px, clamp(380px, 28vw, 540px)) minmax(0, 1fr);
+      gap: clamp(10px, 1.2vw, 16px);
       align-items: start;
     }
     .results-column,
     .right-column {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: clamp(10px, 1.2vh, 14px);
       min-width: 0;
     }
     .viewers-grid,
     .diagrams-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.2vw, 14px);
       align-items: start;
     }
-    @media (max-width: 1020px) {
+    @media (max-width: 1024px) {
       .main-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .viewers-grid,
       .diagrams-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
     .viewer-card,
@@ -102,7 +111,7 @@
       background: #fff;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: clamp(8px, 1vw, 12px) clamp(10px, 1.2vw, 14px);
       min-width: 0;
     }
     .about-box h3 {
@@ -144,7 +153,7 @@
     }
     canvas {
       width: 100%;
-      height: 400px;
+      height: clamp(240px, 38vh, 480px);
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       background: #fff;
@@ -170,6 +179,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
     .coconut-meta {
       font-size: 0.75rem;
@@ -183,7 +193,7 @@
       border-radius: 6px;
       background: #fff;
       padding: 4px;
-      height: 220px;
+      height: clamp(150px, 21vh, 260px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -208,6 +218,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .coconut-link:hover {
       background: #1e293b;
@@ -226,6 +237,7 @@
       align-items: center;
       gap: 8px;
       font-size: 0.92rem;
+      flex-wrap: wrap;
     }
     .pager {
       display: flex;
@@ -236,6 +248,10 @@
       padding: 4px 10px;
       font-size: 0.78rem;
     }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -245,7 +261,7 @@
     }
     th, td {
       text-align: left;
-      padding: 5px 6px;
+      padding: clamp(4px, 0.55vh, 7px) 6px;
       border-bottom: 1px solid #e2e8f0;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -303,19 +319,21 @@
             <button id="nextPageBtn" type="button" disabled>&rarr; Next</button>
           </div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>ID</th>
-              <th id="scoreHeader">Euclidean Dist.</th>
-              <th>SMILES</th>
-            </tr>
-          </thead>
-          <tbody id="resultsBody">
-            <tr><td colspan="4">Waiting for dataset load...</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>ID</th>
+                <th id="scoreHeader">Euclidean Dist.</th>
+                <th>SMILES</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr><td colspan="4">Waiting for dataset load...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <aside class="about-box" aria-label="About Natural Compound Search">
@@ -333,7 +351,7 @@
             <span id="inputGraphMeta" class="mono"></span>
           </div>
           <div id="inputSmilesCaption" class="smiles-caption"></div>
-          <canvas id="inputCanvas" width="540" height="330"></canvas>
+          <canvas id="inputCanvas" width="640" height="420"></canvas>
         </div>
 
         <div class="viewer-card">
@@ -342,7 +360,7 @@
             <span id="selectedGraphMeta" class="mono"></span>
           </div>
           <div id="selectedSmilesCaption" class="smiles-caption">Click any row in Matches to inspect.</div>
-          <canvas id="selectedCanvas" width="540" height="330"></canvas>
+          <canvas id="selectedCanvas" width="640" height="420"></canvas>
         </div>
       </div>
 
@@ -420,6 +438,8 @@
     let currentPage = 0;
     let currentUseWL = false;
     let selectedMatchId = null;
+    let activeQuerySmiles = "";
+    let selectedMatchObj = null;
 
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
@@ -439,8 +459,8 @@
 
     const structureDrawer = new SmilesDrawer.SvgDrawer({
       width: 240,
-      height: 240,
-      bondLength: 17,
+      height: 120,
+      bondLength: 14,
       bondThickness: 1.2,
       fontSizeLarge: 7,
       fontSizeSmall: 5,
@@ -503,6 +523,7 @@
 
     function selectMatch(match, rowEl, useWL) {
       selectedMatchId = match.id;
+      selectedMatchObj = match;
       document.querySelectorAll("tr.match-row.selected").forEach((r) => {
         r.classList.remove("selected");
       });
@@ -560,6 +581,7 @@
       const smiles = queryInput.value.trim();
       if (!smiles) return;
 
+      activeQuerySmiles = smiles;
       const useWL = metricSelect.value === "wl";
       scoreHeader.textContent = useWL ? "Cosine Score" : "Euclidean Dist.";
 
@@ -588,6 +610,22 @@
       const modeText = useWL ? "WL subtree cosine similarity" : "summary feature Euclidean distance";
       statusEl.textContent = `Searched ${dataset.entries.length.toLocaleString()} molecules using ${modeText}.`;
     }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (activeQuerySmiles) {
+          const { nodeCount, edgeCount } = renderSmilesIntoViewer(inputViewer, activeQuerySmiles);
+          inputMetaEl.textContent = `N:${nodeCount} B:${edgeCount}`;
+        }
+        if (selectedMatchObj) {
+          const { nodeCount, edgeCount } = renderSmilesIntoViewer(selectedViewer, selectedMatchObj.smiles);
+          const metricLabel = currentUseWL ? "Cosine" : "Dist";
+          selectedMetaEl.textContent = `${metricLabel}: ${selectedMatchObj.score.toFixed(4)} · N:${nodeCount} B:${edgeCount}`;
+        }
+      }, 120);
+    });
 
     searchBtn.addEventListener("click", runSearch);
     metricSelect.addEventListener("change", runSearch);
