@@ -1,3 +1,8 @@
+
+##
+![](main-figure.png)
+
+
 # SMILES Similarity Search
 
 A molecular similarity search application for the COP3530 Project 3a final project. The application accepts a user-provided SMILES string, represents molecules as graphs, and searches a COCONUT natural-products compound database using two graph-based similarity approaches:
