@@ -7,6 +7,14 @@ A molecular similarity search application for the COP3530 Project 3a final proje
 
 The core functionality is implemented in C++. The browser interface uses HTML and JavaScript directly.
 
+## Live Demo
+
+Try the application in your browser:
+
+**[Launch SMILES Similarity Search](https://jlmartin3.github.io/SMILES_Similarity_Search/)**
+
+Source code: [GitHub Repository](https://github.com/jlmartin3/SMILES_Similarity_Search)
+
 ## Project structure
 
 ```text
